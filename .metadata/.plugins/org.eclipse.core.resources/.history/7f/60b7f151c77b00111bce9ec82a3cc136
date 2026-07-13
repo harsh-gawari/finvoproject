@@ -1,0 +1,44 @@
+package com.finovo.finovoproject.service;
+
+import java.util.Iterator;
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+
+import com.finovo.finovoproject.entity.User;
+import com.finovo.finovoproject.repository.UserRepo;
+
+@Service
+public class UserService {
+    @Autowired	
+	UserRepo repo;
+
+	public void addUser(User user) {
+		 repo.save(user);
+		
+	}
+
+	public String Login(String email, String password) {
+
+         List<User> users = repo.findAll();
+           System.out.println(users);
+         Iterator<User> it = users.iterator();
+         System.out.println(it);
+         while(it.hasNext())
+         { 
+        	    User user =it.next();
+        	   if(user.getEmail().equals(email) && user.getPassword().equals(password))
+        	   {
+        	     return "User login Succesfully";
+           }
+
+	}
+
+         return "Failed to login";
+
+	}
+
+	
+}

@@ -1,0 +1,21 @@
+package com.finovo.finovoproject.service;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.finovo.finovoproject.entity.addRevenue;
+import com.finovo.finovoproject.repository.addRevenueRepo;
+
+@Service
+public class addRevenueService {
+	
+	@Autowired
+    addRevenueRepo repo;
+
+	public void addEntriesRevenue(addRevenue revenue) {
+		
+	     repo.save(revenue); 
+		 
+	}
+	
+}

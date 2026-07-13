@@ -1,0 +1,39 @@
+package com.finovo.finovoproject.controller;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+
+import com.finovo.finovoproject.entity.addExpensive;
+import com.finovo.finovoproject.entity.addRevenue;
+import com.finovo.finovoproject.service.addRevenueService;
+
+@Controller
+public class addRevenueController {
+    
+	@Autowired
+	addRevenueService service;
+   
+	@PostMapping("/addentriesrevenue")
+	public void addEntriesRevenue( @RequestBody addRevenue revenue, @PathVariable int profileId)
+	{   
+		    service.addEntriesRevenue(revenue ,profileId);	
+	}
+	
+	
+	@GetMapping("/viewRevenue")
+	public ResponseEntity<?> getRevenue()
+	{
+       List<addRevenue> revenue = service.getRevenue();
+    		   
+    return new ResponseEntity<>(revenue ,HttpStatus.OK);		   
+	}
+	
+}

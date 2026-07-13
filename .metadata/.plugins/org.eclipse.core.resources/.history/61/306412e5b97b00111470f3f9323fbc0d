@@ -1,0 +1,19 @@
+package com.finovo.finovoproject.entity;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import lombok.Data;
+
+@Entity
+@Data
+public class addExpensive {
+    
+	@Id
+	int receiverId;
+	
+	String receiverName;
+    double amount;
+    String amountStatus;
+    String recTime;
+    String recDate;
+}

@@ -1,0 +1,38 @@
+package com.finovo.finovoproject.controller;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import java.util.List;
+import com.finovo.finovoproject.entity.addExpensive;
+import com.finovo.finovoproject.service.addExpensiveService;
+
+@Controller
+public class addExpensiveController {
+	
+	@Autowired
+	addExpensiveService service ;
+	
+	@PostMapping("/addexpense")
+	public ResponseEntity<?> addExpense(@RequestBody addExpensive expensive) {
+		
+		  service.addExpense(expensive);
+		return new ResponseEntity<>("add expenses succesfully",HttpStatus.OK);
+	}
+	
+	
+	
+	@GetMapping("/viewExpense")
+	public ResponseEntity<?> getExpensive()
+	{
+       List<addExpensive> expensive = service.getExpensive();
+    		   
+    return new ResponseEntity<>(expensive ,HttpStatus.OK);		   
+	}
+	
+
+}

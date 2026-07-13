@@ -1,0 +1,21 @@
+package com.finovo.finovoproject.service;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+
+import com.finovo.finovoproject.entity.Employee;
+import com.finovo.finovoproject.repository.EmployeeRepo;
+
+@Service
+public class EmployeeService {
+   
+	@Autowired
+	EmployeeRepo repo;
+
+	public void addEmployee(Employee employee) {
+	
+		repo.save(employee);
+		
+	}
+}

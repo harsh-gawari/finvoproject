@@ -1,0 +1,21 @@
+package com.finovo.finovoproject.controller;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Controller;
+
+import com.finovo.finovoproject.service.addExpensiveService;
+
+@Controller
+public class addExpensiveController {
+	
+	@Autowired
+	addExpensiveService service ;
+	
+	public ResponseEntity<?> addExpense() {
+		
+		return new ResponseEntity<>("add expenses succesfully..")
+	}
+	
+
+}

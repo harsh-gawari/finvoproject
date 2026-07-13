@@ -1,0 +1,88 @@
+body {
+    color: #f8f9fa;
+}
+
+.welcome-container {
+    min-height: calc(100vh - 100px);
+    width: min(980px, 100%);
+    margin: 0 auto;
+    padding: 40px 20px 60px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    margin-bottom: 10px;
+    color: #ffffff;
+}
+
+.title span {
+    color: #60a5fa;
+}
+
+.subtitle {
+    font-size: 1.05rem;
+    margin-bottom: 24px;
+    color: #cbd5e1;
+    display: inline-block;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #60a5fa;
+}
+
+.info-card {
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    background: linear-gradient(135deg, #111827, #1f2937);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    padding: 24px;
+    text-align: left;
+}
+
+.info-card h3 {
+    border-radius: 7px;
+    margin-top: 20px;
+    margin-bottom: 12px;
+    color: #f8fafc;
+}
+
+.info-card p,
+.info-card li {
+    color: #e2e8f0;
+    line-height: 1.8;
+}
+
+.info-card ul {
+    text-align: left;
+    line-height: 2;
+    padding-left: 20px;
+}
+
+.terms {
+    padding: 14px 16px;
+    border-left: 4px solid #60a5fa;
+    border-radius: 8px;
+    background: rgba(96, 165, 250, 0.08);
+}
+
+.button-div {
+    margin-top: 28px;
+    display: flex;
+    justify-content: center;
+}
+
+.button-div button {
+    width: min(220px, 100%);
+    font-size: 1rem;
+    border-radius: 999px;
+    padding: 10px 16px;
+    background: linear-gradient(90deg, #2563eb, #7c3aed);
+    border: none;
+}
+
+.button-div button:hover {
+    background: linear-gradient(90deg, #1d4ed8, #6d28d9);
+}

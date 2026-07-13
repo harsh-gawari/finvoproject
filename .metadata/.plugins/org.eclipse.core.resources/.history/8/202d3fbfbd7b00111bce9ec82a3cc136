@@ -1,0 +1,34 @@
+package com.finovo.finovoproject.service;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.finovo.finovoproject.entity.Profile;
+import com.finovo.finovoproject.repository.ProfileRepo;
+import com.finovo.finovoproject.repository.UserRepo;
+
+@Service
+public class ProfileService {
+     
+	@Autowired
+	ProfileRepo repo;
+	
+	@Autowired
+	UserRepo userrepo;
+	
+	public void addProfile(Profile profile, int userId) {
+
+	    User user = userRepo.findById(userId)
+	            .orElseThrow(() -> new RuntimeException("User not found"));
+
+	    profile.setUser(user);
+
+	    repo.save(profile);
+	}
+
+	public List<Profile> getProfile() {
+		return repo.findAll();
+	}
+}

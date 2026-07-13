@@ -1,0 +1,27 @@
+
+package com.finovo.finovoproject.entity;
+
+import java.util.jar.Attributes.Name;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToMany;
+import lombok.Data;
+
+@Entity
+@Data
+public class addRevenue {
+    @Id
+	int orderId;
+	String orderName;
+	float amount;
+	String amountStatus;
+	String times;
+	String dates;
+	
+	@OneToMany
+	JoinColumn(Name="profileId")
+	Profile profile;
+	
+}

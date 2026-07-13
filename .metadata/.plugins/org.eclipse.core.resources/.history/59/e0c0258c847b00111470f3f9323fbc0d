@@ -1,0 +1,43 @@
+package com.finovo.finovoproject.controller;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+
+import com.finovo.finovoproject.entity.Employee;
+import com.finovo.finovoproject.service.EmployeeService;
+
+@Controller
+public class EmployeeController {
+    
+	@Autowired
+	EmployeeService service;
+	
+	@PostMapping("addemployee")
+	public ResponseEntity<?> addEmployee(Employee employee)
+	{   
+		service.addEmployee(employee); 
+		return new ResponseEntity<>("Employee Added successfully",HttpStatus.OK);
+	}
+	
+	@GetMapping("viewemployee")
+	public ResponseEntity<?> viewEmployee()
+	{  
+		List<Employee> emp = service.viewEmployee();
+		return new ResponseEntity<>("",HttpStatus.OK);
+	}
+	
+	
+	@DeleteMapping("deleteemployee/{id}")
+	public void deleteEmployee( int id)
+	{
+	    service.deleteEmployee(id);
+	}
+	
+}

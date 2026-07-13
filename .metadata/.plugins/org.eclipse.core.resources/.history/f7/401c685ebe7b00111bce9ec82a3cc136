@@ -1,0 +1,37 @@
+package com.finovo.finovoproject.controller;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+
+import com.finovo.finovoproject.entity.Profile;
+import com.finovo.finovoproject.service.ProfileService;
+
+@Controller
+public class ProfileController {
+    @Autowired
+    ProfileService service;
+    
+    @PostMapping("/addprofile")
+    public ResponseEntity<?> addProfile( @RequestBody Profile profile){
+    	
+              service.addProfile(profile);  
+    	return new ResponseEntity<>("company profile added.." ,HttpStatus.OK);
+    }
+    
+    	
+    
+  @GetMapping("/viewcompanydetails")  
+public ResponseEntity<?> getProfile()
+{ 
+  List<Profile> profile = service.getProfile();
+  return new ResponseEntity<>(profile,HttpStatus.OK);
+
+}
+}

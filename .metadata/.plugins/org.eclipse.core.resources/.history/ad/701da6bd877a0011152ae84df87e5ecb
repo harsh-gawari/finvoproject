@@ -1,0 +1,24 @@
+package com.finovo.finovoproject.controller;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.PostMapping;
+
+import com.finovo.finovoproject.entity.addRevenue;
+import com.finovo.finovoproject.service.addRevenueService;
+
+@Controller
+public class addRevenueController {
+    
+	@Autowired
+	addRevenueService service;
+   
+	@PostMapping("addentriesrevenue")
+	public ResponseEntity<?> addEntriesRevenue(addRevenue revenue)
+	{   
+		    service.addEntriesRevenue(revenue);
+      return new ResponseEntity<>("Expenses added succsesfully",HttpStatus.OK);		
+	}
+}

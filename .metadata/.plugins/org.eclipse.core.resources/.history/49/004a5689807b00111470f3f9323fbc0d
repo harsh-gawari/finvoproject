@@ -1,0 +1,9 @@
+package com.finovo.finovoproject.repository;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import com.finovo.finovoproject.entity.Employee;
+
+public interface EmployeeRepo extends JpaRepository<Employee, Integer> {
+
+}

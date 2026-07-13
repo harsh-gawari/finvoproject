@@ -1,0 +1,13 @@
+package com.finovo.finovoproject.controller;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+
+import com.finovo.finovoproject.service.addRevenueService;
+
+@Controller
+public class addRevenueController {
+    
+	@Autowired
+	addRevenueService service;
+}

@@ -1,0 +1,5 @@
+package com.finovo.finovoproject.repository;
+
+public interface addRevenue {
+
+}

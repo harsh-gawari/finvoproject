@@ -1,0 +1,9 @@
+package com.finovo.finovoproject.service;
+
+import org.springframework.stereotype.Service;
+
+@Service
+public class addRevenueService {
+	
+
+}

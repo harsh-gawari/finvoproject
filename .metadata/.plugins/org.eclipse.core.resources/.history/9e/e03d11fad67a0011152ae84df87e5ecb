@@ -1,0 +1,26 @@
+package com.finovo.finovoproject.service;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+
+import com.finovo.finovoproject.entity.addExpensive;
+import com.finovo.finovoproject.repository.addExpensiveRepo;
+
+@Service
+public class addExpensiveService {
+    
+	@Autowired
+	addExpensiveRepo repo;
+
+	public void addExpense(addExpensive expensive) {
+	     
+		repo.save(expensive);
+		
+	}
+
+	public List<addExpensive> getExpensive() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+}

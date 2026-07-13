@@ -1,0 +1,132 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(135deg, #0f172a, #1e293b, #334155);
+    min-height: 100vh;
+}
+
+.parent-head {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 32px;
+    padding: 24px;
+    background: linear-gradient(135deg, #020b35, #0f172a);
+}
+
+.login-img {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-img img {
+    width: min(100%, 320px);
+    max-height: 620px;
+    object-fit: cover;
+    border-radius: 24px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.25);
+}
+
+.form-head {
+    flex: 1;
+    max-width: 480px;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 24px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.head1 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.head1 img {
+    width: min(100%, 220px);
+    height: auto;
+    object-fit: contain;
+}
+
+.formhead1 {
+    width: 100%;
+}
+
+.formhead1 form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.welcomeLogin {
+    color: #7dd3fc;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.formhead1 .form-label {
+    color: #e2e8f0;
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+.formhead1 .form-control {
+    border-radius: 12px;
+    border: 1px solid #64748b;
+    padding: 12px 14px;
+}
+
+.btnform {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.btnform button {
+    flex: 1 1 110px;
+    min-height: 44px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.btnform button:hover {
+    background: #7c3aed;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 900px) {
+    .parent-head {
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    .login-img {
+        display: none;
+    }
+
+    .form-head {
+        width: 100%;
+        max-width: 100%;
+    }
+}
